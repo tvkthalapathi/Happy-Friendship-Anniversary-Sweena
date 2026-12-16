@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 2nd Friendship Anniversary Sweena ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07060e;
+      --bg-card: rgba(255, 255, 255, 0.06);
+      --border-glass: rgba(255, 255, 255, 0.14);
+      --gold: #f6c453;
+      --rose: #ff5e8e;
+      --violet: #9b6dff;
+      --text-main: #f8f7fc;
+      --text-muted: #c8c4d8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #171230 0%, #07060e 60%, #040308 100%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      line-height: 1.75;
+    }
+
+    /* Fireworks Canvas */
+    #fireworksCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Floating Music & Fireworks Dock */
+    .floating-controls {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 50;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: rgba(16, 14, 32, 0.85);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .ctrl-btn {
+      background: linear-gradient(135deg, var(--rose), var(--violet));
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 16px rgba(255, 94, 142, 0.55);
+    }
+
+    .ctrl-btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .container {
+      position: relative;
+      z-index: 5;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 18px 100px;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(246, 196, 83, 0.14);
+      border: 1px solid rgba(246, 196, 83, 0.45);
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      animation: pulseGlow 2.5s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 10px rgba(246, 196, 83, 0.2); }
+      50% { box-shadow: 0 0 24px rgba(246, 196, 83, 0.55); }
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      line-height: 1.25;
+      background: linear-gradient(135deg, #fff 15%, var(--gold) 55%, var(--rose) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .primary-cta {
+      background: linear-gradient(135deg, var(--gold), #ff9e44);
+      color: #161106;
+      font-weight: 700;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(246, 196, 83, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .primary-cta:hover {
+      transform: translateY(-2px);
+    }
+
+    .scroll-hint {
+      margin-top: 44px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      opacity: 0.85;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* Section Headings */
+    section {
+      margin-top: 72px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.45rem, 4vw, 2rem);
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+    }
+
+    /* Timeline Cards */
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .memory-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 20px 22px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(246, 196, 83, 0.45);
+    }
+
+    .memory-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--rose);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    .memory-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .memory-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    /* Designed Letter Card */
+    .letter-wrapper {
+      background: linear-gradient(165deg, rgba(255, 250, 240, 0.97), rgba(253, 241, 224, 0.96));
+      color: #241913;
+      border-radius: 24px;
+      padding: clamp(24px, 5vw, 44px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(246, 196, 83, 0.22);
+      border: 2px solid #e6c687;
+      position: relative;
+    }
+
+    .letter-header {
+      border-bottom: 1.5px dashed #cfa663;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .letter-to {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: #9e2a47;
+    }
+
+    .letter-date {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #7c5832;
+      background: rgba(207, 166, 99, 0.22);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .letter-body {
+      font-size: 1.02rem;
+      line-height: 1.9;
+      color: #2b1d14;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    .letter-sign {
+      margin-top: 28px;
+      text-align: right;
+      border-top: 1px dashed #cfa663;
+      padding-top: 16px;
+    }
+
+    .letter-sign span {
+      display: block;
+      font-size: 0.9rem;
+      color: #6f4e32;
+    }
+
+    .letter-sign strong {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.1rem;
+      color: #9e2a47;
+    }
+
+    /* Promises Grid */
+    .promises-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .promise-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .promise-card:hover {
+      background: rgba(255, 94, 142, 0.12);
+      border-color: var(--rose);
+    }
+
+    .promise-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .promise-card h4 {
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .promise-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Certificate Section */
+    .cert-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    #certCanvas {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      border-radius: 14px;
+      border: 2px solid rgba(246, 196, 83, 0.5);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+      margin-bottom: 18px;
+    }
+
+    /* Reveal animation on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 64px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- Hidden Audio Element (supports song.mp3 in same folder OR uploaded file, loops smoothly) -->
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+  <input type="file" id="songUpload" accept="audio/*" style="display:none;" />
+
+  <!-- Floating Controls -->
+  <div class="floating-controls">
+    <button class="ctrl-btn" id="musicToggleBtn" onclick="toggleMusic()">🎵 Play Mild Song</button>
+    <button class="ctrl-btn secondary" onclick="document.getElementById('songUpload').click()" title="Choose any song from your device">📂 Add Song</button>
+    <button class="ctrl-btn secondary" onclick="launchBurst()" title="Launch Fireworks">🎆</button>
+  </div>
+
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="badge">✨ 2 YEARS OF UNBREAKABLE BOND ✨</div>
+      <h1>Happy 2nd Friendship Anniversary, Sweena! ❤️</h1>
+      <p class="hero-sub">
+        From 1st standard classmates to college rides, Christmas carols, altar &amp; choir days, and being each other's forever person. 🥂💫
+      </p>
+      <div class="hero-actions">
+        <a href="#letter-section" class="primary-cta" onclick="startExperience()">💌 Read My Letter For You</a>
+        <button class="ctrl-btn secondary" style="padding: 13px 22px; font-size: 0.95rem;" onclick="launchBurst()">🎆 Celebrate With Fireworks</button>
+      </div>
+      <div class="scroll-hint">Scroll down slowly to read everything ↓ ✨</div>
+    </header>
+
+    <!-- Memory Timeline -->
+    <section class="reveal">
+      <h2 class="section-title">Our Special Chapters 📖✨</h2>
+      <p class="section-desc">Every little moment that turned into my favorite memory with you</p>
+      <div class="timeline">
+        <div class="memory-card">
+          <div class="memory-tag">Chapter 01 • School Days 🎒</div>
+          <h3>1st Standard Classmates</h3>
+          <p>Appo ellam oru chinna hello kooda solli avlova pesinadhu illa… aana yaaru nenachiruppa namma ippo indha alavukku close aavomnu? 🥺</p>
+        </div>
+        <div class="memory-card">
+          <div class="memory-tag">Chapter 02 • The Beginning 🎄🚌</div>
+          <h3>College Rides &amp; Christmas Carols</h3>
+          <p>College poittu varum podhu pesina chinna chinna vaarthaigal, apram Christmas carol-ku pogum podhu serndhu sirichu pesi aarambicha azhagaana friendship. ✨</p>
+        </div>
+        <div class="memory-card">
+          <div class="memory-tag">Chapter 03 • Unforgettable Days ⛪🎶</div>
+          <h3>Jan 2024 Tour, Altar &amp; Choir</h3>
+          <p>2024 January tour, namma altar and choir-aa serndhu pona ella days-um, potta aattam, pesina pechu ellame en manasula pasumaiya pathinjirukku. 🌟</p>
+        </div>
+        <div class="memory-card">
+          <div class="memory-tag">Chapter 04 • Everyday Routine ☀️🌙</div>
+          <h3>GM to GN &amp; "2006 vs 2007" Banter 😏</h3>
+          <p>Daily GM podama day start aagadhu, GN podama mudiyaadhu. Nee 2007, naan 2006 — aana enna poi "thambi"-nu koopdura paaru, vachikkuren unakku oru naalu! 😂</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Heartfelt Letter -->
+    <section id="letter-section" class="reveal">
+      <h2 class="section-title">From My Heart To Yours 💌</h2>
+      <p class="section-desc">Ovvoru vaarthaiyum unakkaga mattum ezhudhunadhu ❤️</p>
+
+      <div class="letter-wrapper">
+        <div class="letter-header">
+          <div class="letter-to">My Dearest Best Friend Sweena,</div>
+          <div class="letter-date">2nd Anniversary Special 🥂</div>
+        </div>
+        <div class="letter-body">Happy 2nd Friendship Anniversary Sweena! ❤️ Namma 1st standard-la onna padichirukkom, appo ellam oru chinna hello kooda solli avlova pesinadhu illa, aana yaaru nenachiruppa namma ippo indha alavukku close aavomnu? 🥺 College poittu varum podhu pesina chinna chinna vaarthaigal, apram Christmas carol-ku pogum podhu serndhu sirichu pesi aarambicha indha azhagaana friendship, innaikku 2 varusham thaandi en life-oda romba mukkiyamaana oru part-aa maariduchu. ✨ Indha rendu varushathula namma serndhu kadandhu vandha ovvoru naalum en manasula apdiye pasumaiya pathinjirukku. 🌟 2024 January-la namma pona tour oru marakka mudiyadha nalla memory, adhu mattum illa namma altar and choir-aa serndhu pona ella days-um enakku romba special memories thaan, andha nerathula namma potta aattam, pesina pechu ellame eppavume ennoda favorite. ⛪🎶 Daily un kooda pesura ella nimishamume ennoda happy memories-aa dhaan maarudhu, un kooda pesama oru naal kooda ennaala nenachu paakka mudiyadhu. 😊 Daily kaalaila unakku good morning podama en day start aaga maattikudhu, adhe maari night good night podama en day mudiya maattikudhu, nee illama ennoda daily routine-eh complete aagadhu. ☀️🌙 En life-la naan ethuvum share pannanum-na, adhu sandhosama irundhaalum sari illa kashtama irundhaalum sari, first un kitta dhaan vandhu nippen, because nee dhaan enakku ellaame. 🤍 Enakku fever-nu oru vaarthai sonna podhum, adikkadi message panni "seri aagiducha, tablet pottiya, sapttiya"-nu nee kaattura andha care-ku indha ulagathula eedu inaiye illa. 🩺 Nee en mela kaattura andha chinna chinna possessiveness kooda enakku romba pudikkum, because adhu unoda unmaiyaana anbayum naan unakku evlo mukkiyam-ngiradhayum kaattudhu. 🥹 Nee panra ovvoru message-ume enakku oru periya happiness, naan evlo stress-la irundhaalum unnoda oru notification vandhaale ennoda mood total-aa change aagirum. 📱✨ Naan edhavadhu kashtathula irundhaalum illa manasu udanjirundhaalum unnoda oru chinna aaruthal vaarthai enna mothama heal pannirum, un pechula avlo magic irukku. 🩹 Unna maari oru nalla thangamana ponna naan en life-la paathadhe illa, unna kalyanam panna pora unnoda varungala maapla unmaiyileye romba lucky, because unna maari oru pure soul kedaikkuradhu romba periya varam. 👑 Ippo en life-la nee oru irreplaceable person-aa aagitta, un idatha indha jenmathula yaaralayume eppavume fill panna mudiyadhu. 💫 Enakku ulagathula ellarukkume mela unna dhaan pudikkum, even "Amma-va pudikkuma illa Sweena-va pudikkuma"-nu yaaravathu ketta kooda, "Both"-nu solra alavukku nee en manasula avlo periya idatha pudichirukka. 🥰 En life-la enakku kedacha best gift-eh nee dhaan, adhe maari ennoda best gift eppavume unakku dhaan, idhu eppavume maaradhu. 🎁 En life-la eppavume first importance unakku dhaan kuduppen, unna enakku avlo pudikkum, aana adhu endha alavukku-nu ennaala vaarthaiyala solla theriyala. 💖 Naan oru ponna love panna kooda indha alavukku care and love-aa kaattiruppena-nu enakku theriyala, andha alavukku un mela enakku paasam irukku. 🫶 Enna poruthavaraikkum nee-na enakku uyir, unna vida yaarum mukkiyama enakku thonala, nee sandhosama irundhaale enakku adhuve podhum. ❤️‍🔥 Enakku eppavume un kooda romba neram time spend pannanum-nu aasa, un kooda pesikitte irukkanumnu aasa, nee kekkuradhellam unakku vaangi tharanumnu romba aasa, un chinna chinna aasaigal ellathayum naan niraivethanum. 🛍️✨ Unakkaga eppavum naan free dhaan, naan evlo busy-aa irundhaalum sari, nee eppo venaalum enakku call pannalam, eppo venaalum message pannalam, en life-oda doors unakkaga 24/7 open-aa irukkum. 📞💬 Nee 2007 born, naan 2006 born, aana enna poi "thambi"-nu koopdura paaru, vachikkuren unakku oru naalu! 😏 Age-la naan dhaan unakku senior, andha mariyadhai konjam kooda illama ipdi kalayikkiriya? 😂 Sari parava illa, friend-naala vittu kuduthu poren, aana idhukkellam serthu vachu oru naal kandippa thiruppi kuduppen paathukko! 😎🔥 Namma ivlo close-aa irukkuradha paathu neraya per nammala pathi thappa pesalam, illa nammala pirikka kooda paakkalam, aana adha pathi ellam nee konjam kooda care pannikatha. 🚫 Unakkaga naan eppavume iruppen, endha soozhnilaiyilum unna yaar munnadiyum yaarukkagavum vittu kudukka maaten, un kooda eppavum oru nizhal maari ninnen support pannuven. 🛡️ Un sandhosathukkagavum unakkagavum edhu venaalum seiyya naan eppavume thayaara irukken, un sirippu mattum eppavume kuraiyama paathuppen. 🤝 En kooda nee en life-oda last varaikkum, namma vayasaagi paatti-thatha aagura varaikkum ipdiye irukkanum, eppavume enna vittu poidatha. ♾️ En mela edhavadhu kovam-na en kitta direct-aa sanda podu, thittu, adi, aana pesama mattum irundhuraadha, ennala adha thaangave mudiyadhu, nee pesama irundha enakku mooche ninnudura maari irukkum. 😭 Unna pathi pesuna pesikitte iruppen, en manasula irukkuradha muzhusa sollanumna oru naal podhadhu, idhuve podhum ippo dhaikku idhoda en vazhthuraiyai mudichikuren. 🖋️ Once again Happy 2nd Anniversary my dear best friend, let's stay together forever and create thousands more memories! 🥂</div>
+        <div class="letter-sign">
+          <span>Always &amp; Forever Yours,</span>
+          <strong>Dhoni</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promises -->
+    <section class="reveal">
+      <h2 class="section-title">My Lifetime Promises 🤝🛡️</h2>
+      <p class="section-desc">Tap any card for fireworks 🎆</p>
+      <div class="promises-grid">
+        <div class="promise-card" onclick="launchBurst()">
+          <div class="promise-icon">🛡️</div>
+          <h4>Never Give You Up</h4>
+          <p>Yaar munnadiyum yaarukkagavum unna eppavume vittu kudukka maaten.</p>
+        </div>
+        <div class="promise-card" onclick="launchBurst()">
+          <div class="promise-icon">📞</div>
+          <h4>24/7 Available</h4>
+          <p>Evlo busy-aa irundhaalum un call &amp; message-kaga eppavum free dhaan.</p>
+        </div>
+        <div class="promise-card" onclick="launchBurst()">
+          <div class="promise-icon">🚫</div>
+          <h4>Zero Care For Gossip</h4>
+          <p>Yaaru enna pesunalum namma friendship eppavum strong-aa dhaan irukkum.</p>
+        </div>
+        <div class="promise-card" onclick="launchBurst()">
+          <div class="promise-icon">♾️</div>
+          <h4>Till Paatti-Thatha Age</h4>
+          <p>Namma vayasaagi paatti-thatha aagura varaikkum ipdiye best friends-aa iruppom.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloadable Certificate -->
+    <section class="reveal">
+      <h2 class="section-title">Official Friendship Certificate 🏆📜</h2>
+      <p class="section-desc">A lifetime keepsake signed by me — download &amp; save it forever!</p>
+      <div class="cert-box">
+        <canvas id="certCanvas" width="1200" height="850"></canvas>
+        <br />
+        <button class="primary-cta" onclick="downloadCertificate()">⬇️ Download 2-Year Certificate (PNG)</button>
+      </div>
+    </section>
+
+    <footer>
+      Made with ❤️ exclusively for <strong>Sweena</strong> • Happy 2nd Friendship Anniversary! 🥂✨
+    </footer>
+  </div>
+
+  <script>
+    /* ================= 1. FIREWORKS ENGINE ================= */
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    let cw = canvas.width = window.innerWidth;
+    let ch = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      cw = canvas.width = window.innerWidth;
+      ch = canvas.height = window.innerHeight;
+    });
+
+    const fireworks = [];
+    const particles = [];
+    const colors = ['#f6c453', '#ff5e8e', '#9b6dff', '#4deeea', '#ffe74c', '#ff7b54'];
+
+    class Firework {
+      constructor(sx, sy, tx, ty) {
+        this.x = sx;
+        this.y = sy;
+        this.tx = tx;
+        this.ty = ty;
+        this.speed = 6;
+        this.angle = Math.atan2(ty - sy, tx - sx);
+        this.vx = Math.cos(this.angle) * this.speed;
+        this.vy = Math.sin(this.angle) * this.speed;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+      }
+      update(index) {
+        this.x += this.vx;
+        this.y += this.vy;
+        const dist = Math.hypot(this.tx - this.x, this.ty - this.y);
+        if (dist < 12) {
+          createParticles(this.tx, this.ty, this.color);
+          fireworks.splice(index, 1);
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+    }
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5.5 + 1.2;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.friction = 0.96;
+        this.gravity = 0.08;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.018 + 0.012;
+      }
+      update(index) {
+        this.vx *= this.friction;
+        this.vy *= this.friction;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+        if (this.alpha <= 0) {
+          particles.splice(index, 1);
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2.3, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function createParticles(x, y, color) {
+      for (let i = 0; i < 42; i++) {
+        particles.push(new Particle(x, y, color));
+      }
+    }
+
+    function launchFirework(tx, ty) {
+      const sx = Math.random() * cw;
+      const sy = ch;
+      fireworks.push(new Firework(sx, sy, tx, ty));
+    }
+
+    function launchBurst() {
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          launchFirework(
+            cw * (0.15 + Math.random() * 0.7),
+            ch * (0.12 + Math.random() * 0.45)
+          );
+        }, i * 240);
+      }
+    }
+
+    function animateFireworks() {
+      requestAnimationFrame(animateFireworks);
+      ctx.fillStyle = 'rgba(7, 6, 14, 0.22)';
+      ctx.fillRect(0, 0, cw, ch);
+
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        fireworks[i].draw();
+        fireworks[i].update(i);
+      }
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].draw();
+        particles[i].update(i);
+      }
+    }
+
+    animateFireworks();
+    window.addEventListener('load', () => setTimeout(launchBurst, 400));
+    setInterval(() => {
+      if (Math.random() < 0.55) {
+        launchFirework(cw * (0.15 + Math.random() * 0.7), ch * (0.15 + Math.random() * 0.4));
+      }
+    }, 2600);
+
+    document.addEventListener('click', (e) => {
+      if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A') {
+        launchFirework(e.clientX, e.clientY);
+      }
+    });
+
+    /* ================= 2. MILD BGM + LOOPING AUDIO ================= */
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    const songUpload = document.getElementById('songUpload');
+    bgMusic.volume = 0.28; // Mild pleasant volume
+
+    let isPlaying = false;
+    let audioCtx = null;
+    let synthInterval = null;
+
+    function startSoftSynth() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63];
+      let step = 0;
+      synthInterval = setInterval(() => {
+        if (!isPlaying) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.4);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.45);
+        step++;
+      }, 950);
+    }
+
+    function stopSoftSynth() {
+      if (synthInterval) {
+        clearInterval(synthInterval);
+        synthInterval = null;
+      }
+    }
+
+    function toggleMusic() {
+      if (!isPlaying) {
+        isPlaying = true;
+        musicToggleBtn.textContent = '⏸️ Pause Song';
+        bgMusic.play().catch(() => {
+          // Fallback gentle ambient melody if song.mp3 is not present
+          startSoftSynth();
+        });
+      } else {
+        isPlaying = false;
+        musicToggleBtn.textContent = '🎵 Play Mild Song';
+        bgMusic.pause();
+        stopSoftSynth();
+      }
+    }
+
+    function startExperience() {
+      launchBurst();
+      if (!isPlaying) toggleMusic();
+    }
+
+    songUpload.addEventListener('change', function () {
+      const file = this.files[0];
+      if (file) {
+        stopSoftSynth();
+        const url = URL.createObjectURL(file);
+        bgMusic.src = url;
+        bgMusic.loop = true; // Repeats song automatically
+        bgMusic.volume = 0.30; // Mild volume
+        bgMusic.play();
+        isPlaying = true;
+        musicToggleBtn.textContent = '⏸️ Pause Song';
+      }
+    });
+
+    /* ================= 3. SCROLL REVEAL ================= */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    /* ================= 4. CERTIFICATE GENERATOR ================= */
+    function drawCertificate() {
+      const c = document.getElementById('certCanvas');
+      const g = c.getContext('2d');
+
+      // Rich royal parchment background
+      const grad = g.createLinearGradient(0, 0, 1200, 850);
+      grad.addColorStop(0, '#fffdf7');
+      grad.addColorStop(0.5, '#fdf3df');
+      grad.addColorStop(1, '#f7e4c1');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 1200, 850);
+
+      // Outer & Inner ornate borders
+      g.strokeStyle = '#c59236';
+      g.lineWidth = 10;
+      g.strokeRect(32, 32, 1136, 786);
+
+      g.strokeStyle = '#9e2a47';
+      g.lineWidth = 3;
+      g.strokeRect(50, 50, 1100, 750);
+
+      // Top Badge
+      g.fillStyle = '#9e2a47';
+      g.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
+      g.textAlign = 'center';
+      g.fillText('★ OFFICIAL LIFETIME BEST FRIEND AWARD ★', 600, 125);
+
+      // Main Title
+      g.fillStyle = '#241913';
+      g.font = 'bold 52px "Cinzel Decorative", serif';
+      g.fillText('2nd Friendship Anniversary', 600, 195);
+
+      // Divider
+      g.strokeStyle = '#c59236';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(280, 225);
+      g.lineTo(920, 225);
+      g.stroke();
+
+      // Subtitle
+      g.fillStyle = '#5c4028';
+      g.font = '24px "Plus Jakarta Sans", sans-serif';
+      g.fillText('This certificate is proudly presented to my irreplaceable best friend', 600, 285);
+
+      // Recipient Name
+      g.fillStyle = '#9e2a47';
+      g.font = '96px "Great Vibes", cursive';
+      g.fillText('Sweena', 600, 390);
+
+      // Underline under name
+      g.strokeStyle = '#c59236';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(390, 412);
+      g.lineTo(810, 412);
+      g.stroke();
+
+      // Citation Body
+      g.fillStyle = '#2b1d14';
+      g.font = '23px "Plus Jakarta Sans", sans-serif';
+      g.fillText('In celebration of 2 wonderful years of unconditional care, endless talks,', 600, 475);
+      g.fillText('college rides, Christmas carols, altar & choir memories, and being my forever', 600, 515);
+      g.fillText('best gift in life — valid until we grow old together.', 600, 555);
+
+      // Gold Seal in Center Bottom
+      g.beginPath();
+      g.arc(600, 685, 58, 0, Math.PI * 2);
+      g.fillStyle = '#f6c453';
+      g.fill();
+      g.lineWidth = 4;
+      g.strokeStyle = '#9e2a47';
+      g.stroke();
+
+      g.fillStyle = '#241913';
+      g.font = 'bold 20px "Cinzel Decorative", serif';
+      g.fillText('2 YEARS', 600, 682);
+      g.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
+      g.fillText('FOREVER BOND', 600, 705);
+
+      // Left Footer: Date
+      g.textAlign = 'center';
+      g.fillStyle = '#241913';
+      g.font = 'bold 22px "Plus Jakarta Sans", sans-serif';
+      g.fillText('16 December 2026', 260, 700);
+      g.beginPath();
+      g.moveTo(140, 715);
+      g.lineTo(380, 715);
+      g.strokeStyle = '#6f4e32';
+      g.lineWidth = 2;
+      g.stroke();
+      g.fillStyle = '#6f4e32';
+      g.font = '18px "Plus Jakarta Sans", sans-serif';
+      g.fillText('Anniversary Date', 260, 745);
+
+      // Right Footer: Signature
+      g.fillStyle = '#9e2a47';
+      g.font = '56px "Great Vibes", cursive';
+      g.fillText('Dhoni', 940, 700);
+      g.beginPath();
+      g.moveTo(820, 715);
+      g.lineTo(1060, 715);
+      g.strokeStyle = '#6f4e32';
+      g.lineWidth = 2;
+      g.stroke();
+      g.fillStyle = '#6f4e32';
+      g.font = '18px "Plus Jakarta Sans", sans-serif';
+      g.fillText('Signed by Best Friend', 940, 745);
+    }
+
+    document.fonts.ready.then(drawCertificate);
+    window.addEventListener('load', drawCertificate);
+
+    function downloadCertificate() {
+      drawCertificate();
+      const link = document.createElement('a');
+      link.download = 'Sweena_2nd_Friendship_Anniversary_Certificate.png';
+      link.href = document.getElementById('certCanvas').toDataURL('image/png');
+      link.click();
+      launchBurst();
+    }
+  </script>
+</body>
+</html>
